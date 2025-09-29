@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin pass</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+    }
+    .container {
+      display: flex;
+      gap: 100px; /* razmak između blokova na desktopu */
+    }
+    .block {
+      text-align: center;
+    }
+    .block h2 {
+      font-size: 1.5em;
+      margin-bottom: 15px;
+    }
+    .result-container {
+      background-color: #fff;
+      padding: 30px 60px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .result {
+      font-size: 5em;
+      color: #333;
+    }
+
+    /* 🔽 Optimizacija za mobitele */
+    @media (max-width: 768px) {
+      body {
+        height: auto; /* da se stranica može skrolati */
+        padding: 20px;
+      }
+      .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px; /* manji razmak kad su jedan ispod drugog */
+      }
+      .result-container {
+        padding: 20px 40px;
+      }
+      .result {
+        font-size: 3em; /* manji broj na mobitelu */
+      }
+    }
+  </style>
+  <script>
+    function calculateResults() {
+      const today = new Date();
+      const currentDay = today.getDate();
+      const currentMonth = today.getMonth() + 1;
+
+      // Prvi izračun (tvoj stari)
+      const result1 = (currentDay * currentMonth) + 10;
+      document.getElementById('result1').textContent = result1;
+
+      // Novi izračun
+      const result2 = (currentDay + currentMonth) + 20;
+      document.getElementById('result2').textContent = result2;
+    }
+
+    window.onload = calculateResults;
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="block">
+      <h2>Smart admin</h2>
+      <div class="result-container">
+        <div id="result1" class="result"></div>
+      </div>
+    </div>
+    <div class="block">
+      <h2>Thor admin</h2>
+      <div class="result-container">
+        <div id="result2" class="result"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
